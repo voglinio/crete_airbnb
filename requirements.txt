@@ -1,0 +1,12 @@
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+matplotlib>=3.8
+geopandas>=1.0
+shapely>=2.0
+pyogrio
+libpysal>=4.12
+spreg>=1.8
+py3langid
+onnxruntime
+tokenizers

@@ -1,0 +1,15 @@
+# Raw Airbnb files: they hold guests' texts and names, so they stay out
+data/listings.csv.gz
+data/reviews.csv.gz
+
+# Sentiment model, downloaded by step 2
+data/sentiment_model/*.onnx
+
+# Unfinished files of step 2
+*.part
+*.part.csv
+*.test.csv
+
+# Python
+__pycache__/
+.venv/

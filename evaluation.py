@@ -87,10 +87,8 @@ def fit_model(name, y, X, Z, W, xy, log_determinant):
     raise ValueError(f"Unknown model: {name}")
 
 
-def evaluate(data, is_new, model_names, X=None):
+def evaluate(data, is_new, model_names):
     """Fit the models on the known listings and check them on the new ones.
-
-    X: the table of the price equation, if it is not the usual twelve features.
 
     Returns
       results:   one row per model, with R2 and the tests. Columns with est_ refer to
@@ -101,7 +99,6 @@ def evaluate(data, is_new, model_names, X=None):
     y = data.y
     y_known = y[known]
     Z = standardise(data.X, rows=known)
-    X = Z if X is None else X
 
     W_all = neighbour_weights(data.xy)
     W_known = neighbour_weights(data.xy[known])
@@ -113,7 +110,7 @@ def evaluate(data, is_new, model_names, X=None):
     forecasts = {}
     for name in model_names:
         # 1. Fit the model on the known listings
-        X_known, X_all = X[known], X
+        X_known, X_all = Z[known], Z
         if name in WITH_NEIGHBOURS_FEATURES:
             X_known = add_neighbours_features(W_known, X_known)
             X_all = add_neighbours_features(W_all, X_all)

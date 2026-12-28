@@ -1,4 +1,4 @@
-"""Step 4. The models of the paper (Tables 1, 3, 4, 6, 7, 8 and A1).
+"""Step 4. The models of the paper (Tables 1, 3, 4, 5, 6, 7 and A1).
 
 Input:  the raw listings and the files made by steps 1, 2 and 3
 Output: tables in results/ (the README says which file belongs to which table)
@@ -35,7 +35,7 @@ from spatial_models import (
     variance_standard_errors,
 )
 
-# Groups of features in Table 6
+# Groups of features in Table 5
 FEATURE_GROUPS = {
     "Size and type": ["ln_capacity", "ln_bedrooms", "ln_bathrooms", "villa", "entire_home"],
     "Comfort": ["ln_amenities", "private_pool", "sea_view"],
@@ -157,10 +157,10 @@ def repeat_with_random_splits(data):
 
 
 # ----------------------------------------------------------------------
-# Tables 7 and A1
+# Tables 6 and A1
 # ----------------------------------------------------------------------
 def estimate_on_full_sample(data):
-    """Table 7 (price equation) and Table A1 (variance equation)."""
+    """Table 6 (price equation) and Table A1 (variance equation)."""
     model, W = fit_preferred(data.y, data.X, data.xy)
     b_se = price_standard_errors(model, data.X, W, data.squares)
     g = model.variance.coefficients
@@ -199,7 +199,7 @@ def estimate_on_full_sample(data):
 
 
 # ----------------------------------------------------------------------
-# Table 6
+# Table 5
 # ----------------------------------------------------------------------
 def r_squared_of(data, columns):
     """R2 of a simple regression with these features."""
@@ -211,7 +211,7 @@ def r_squared_of(data, columns):
 
 
 def explain_variation(data):
-    """Table 6: how much each group of features explains.
+    """Table 5: how much each group of features explains.
 
     The contribution of a group depends on which groups are already in the model. We
     average it over all the orders in which the groups can enter (Shapley values).
@@ -252,7 +252,7 @@ def explain_variation(data):
 
 
 # ----------------------------------------------------------------------
-# Table 8
+# Table 7
 # ----------------------------------------------------------------------
 def check_variant(data, name, columns=FEATURES, keep=None, k=config.N_NEIGHBOURS):
     """Fit the preferred model with other features, listings or neighbours.
@@ -287,7 +287,7 @@ def check_variant(data, name, columns=FEATURES, keep=None, k=config.N_NEIGHBOURS
 
 
 def check_robustness(data):
-    """Table 8: does the result hold under other choices?"""
+    """Table 7: does the result hold under other choices?"""
     listings = data.listings
 
     # Other versions of the features

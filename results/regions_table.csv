@@ -1,8 +1,5 @@
-,Chania,Rethymno,Heraklion,Lasithi
-Listings,7298.0,3196.0,4448.0,1850.0
-New prices inside the 95% range (%),94.8,95.7,95.0,95.8
-The same with plain GMM (%),95.1,95.0,95.0,95.9
-"Review sentiment, one SD better (%)",6.1,6.6,7.6,7.1
-"Amenities, twice as many (%)",7.2,8.7,7.7,8.9
-One kilometre from the coast (%),-7.9,-8.2,-3.2,-10.2
-Private pool (%),25.5,22.7,40.4,40.4
+,Chania,Rethymno,Heraklion,Lasithi,p_same_everywhere
+"Review sentiment, one SD better",6.112241838596644,6.6486376475547,7.5669265138919695,7.082053806371746,0.5307703642773374
+"Amenities, twice as many",7.192432785095071,8.69515558817897,7.69839896087372,8.933260740362737,0.8003669286908718
+One kilometre from the coast,-7.85371181075305,-8.175835673149923,-3.202126914250858,-10.249469536555534,4.488498011817737e-05
+Private pool,25.510564796247937,22.745795035994565,40.40617598193093,40.395234974229034,7.827129016331277e-06

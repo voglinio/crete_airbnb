@@ -26,7 +26,7 @@ RESULTS = "results"
 MAP_PROJECTION = 32635  # EPSG code of a map in metres (UTM zone 35N for Crete)
 
 # The municipalities in each regional unit, spelled as in the listings file.
-# Amari (29 listings) is not listed: Table 5 of the paper leaves it out.
+# Amari (29 listings) is not listed, so it is left out of the regional results.
 REGIONS = {
     "Chania": [
         "Χανίων",

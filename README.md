@@ -1,13 +1,13 @@
 # Airbnb prices in Crete: code
 
-Code for the paper "What guests write and where they stay: review sentiment, coastal distance and Airbnb prices in Crete" (Kostalis, Giotis and Vogklis).
+Code for the paper "How Much, and How Sure? Guest Reviews, Coastal Proximity and Airbnb Pricing in Crete" (Kostalis, Giotis and Vogklis).
 
 The model explains the price of a listing with twelve features, lets neighbouring listings share what the features miss (spatial error, GMM), and also explains how large the error is in each place, so that the errors are comparable across the island.
 
 ## Run it
 
 1. Install Python 3.11 or later (tested with 3.13), then `pip install -r requirements.txt`.
-2. Put the two raw files in `data/`: `listings.csv.gz` and `reviews.csv.gz`. They are not in this zip because of their size and because they hold guests' texts and names.
+2. Put the two raw files in `data/`: `listings.csv.gz` and `reviews.csv.gz`. They are not included because of their size and because they hold guests' texts and names.
 3. Run `sh run_all.sh`, or the steps one by one (this also works on Windows):
 
 | Step | File | What it does | Time |
@@ -16,11 +16,10 @@ The model explains the price of a listing with twelve features, lets neighbourin
 | 2 | `step2_score_reviews.py` | gives each review 1 to 5 stars from its text | about 3 hours |
 | 3 | `step3_distances.py` | distance of each listing to the coast | seconds |
 | 4 | `step4_models.py` | all models, preferred model, robustness, 20 random splits | about 7 minutes |
-| 5 | `step5_regions.py` | errors and effects by municipality and region | about 3 minutes |
+| 5 | `step5_regions.py` | the effects in each regional unit | less than a minute |
 | 6 | `step6_figures.py` | the three figures | seconds |
-| optional | `check_unseen_owners.py` | the check on unseen owners in the limitations | about 1 minute |
-| optional | `check_regional_slopes.py` | regional slopes and the coast in Heraklion (Sections 4.6 and 5.1) | about 5 minutes |
-| optional | `check_reviews.py` | long reviews and dropped listings (Sections 3.1 and 4.6); needs `data/reviews.csv.gz` | about 3 minutes |
+| optional | `check_unseen_owners.py` | owners that the model has never seen (Section 5.4) | about 1 minute |
+| optional | `check_reviews.py` | long reviews and dropped listings (Sections 3.1 and 4.5); needs `data/reviews.csv.gz` | about 3 minutes |
 
 Times are for a computer with two processor cores and no graphics card.
 
@@ -30,17 +29,16 @@ Times are for a computer with two processor cores and no graphics card.
 
 | In the paper | File in `results/` |
 |---|---|
-| Sample and Table of descriptives | `sample_flow.csv`, `descriptives.csv` |
+| Section 3.1, sample | `sample_flow.csv`, `dropped_listings.csv` |
+| Table 1, description of the variables | `descriptives.csv` |
 | Table 3, all models | `models.csv` |
-| Table 4, heteroskedasticity | `models.csv`, `repeated_splits.csv`, `calibration.csv` |
-| Table 5, regions | `regions_table.csv`, `effects_by_region.csv`, `errors_by_municipality.csv` |
-| Table 6, explained variation | `explained_variation.json`, `own_contribution.csv` |
-| Table 7, effects | `coefficients.csv` |
-| Table 8, robustness | `robustness.csv` |
-| Limitations, unseen owners | `unseen_owners.csv` |
-| Section 4.6, regional slopes | `regional_slopes_splits.csv`, `regional_slopes_full.csv` |
-| Section 5.1, Heraklion | `heraklion_coast.csv` |
-| Sections 3.1 and 4.6, reviews | `long_reviews.csv`, `dropped_listings.csv` |
+| Table 4 and Section 4.2, heteroskedasticity | `models.csv`, `repeated_splits.csv`, `calibration.csv` |
+| Table 5, explained variation | `explained_variation.json`, `own_contribution.csv` |
+| Table 6, effects | `coefficients.csv` |
+| Section 4.4, effects by region | `regions_table.csv`, `effects_by_region.csv` |
+| Table 7, robustness | `robustness.csv` |
+| Section 4.5, long reviews | `long_reviews.csv` |
+| Section 5.4, unseen owners | `unseen_owners.csv` |
 | Table A1, variance equation | `coefficients.csv` (columns `gamma`) |
 | Figures 1 to 3 | `figure1_map.png`, `figure2_error_spread.png`, `figure3_effects.png` |
 

@@ -23,7 +23,7 @@ def main():
 
     rows = []
     for fold, group in enumerate(np.array_split(owners, 5), start=1):
-        results, _ = evaluate(data, np.isin(owner, group), [PLAIN_GMM, PREFERRED])
+        results, _ = evaluate(data, np.isin(owner, group), ["OLS", PLAIN_GMM, PREFERRED])
         rows += [{"fold": fold, **result} for result in results]
 
     columns = ["fold", "model", "R2", "coverage", "new_p_area", "new_p_features"]

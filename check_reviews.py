@@ -1,6 +1,6 @@
 """Extra checks on the reviews. Needs data/reviews.csv.gz and the tokenizer of step 2.
 
-Output: long_reviews.csv (Section 4.6): does cutting long reviews matter?
+Output: long_reviews.csv (Section 4.5): does cutting long reviews matter?
         dropped_listings.csv (Section 3.1): who are the listings with too few scored reviews?
 """
 
